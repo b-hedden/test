@@ -1,0 +1,52 @@
+<html>
+<head>
+    <title>Survivor DB</title>
+    <link href="../static/style.css" rel="stylesheet" type="text/css" />  
+</head>
+<body>
+    <header>
+        <h1 id="survivorDB">Survivor DB</h1>
+        <nav>
+            <a href="/">Home</a>
+            <a href="Contestants">Contestants</a>
+            <a href="Seasons">Seasons</a>
+            <a href="ContestantSeasonPerformances">Contestant Performance by Season</a>
+            <a href="Episodes">Episodes</a>
+            <a href="Challenges">Challenges</a>
+            <a href="Episodes_contestants">Contestants by Episode</a>
+            <a href="Episodes_challenges">Challenges by Episode</a>
+        </nav>
+    </header>
+    <main>
+    <h2>Browse current contestants</h2>
+    <table>
+        <thead>
+            <tr>
+                {% for key in contestants[0].keys() %}
+                    <th>{{key}}</th>
+                {% endfor %}
+            </tr>
+        </thead>
+        <tbody>
+            {% for contestant in contestants %}
+                <tr>
+                    {% for key in contestant.keys() %}
+                        <td>{{contestant[key]}}</td>
+                    {% endfor %}
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <!-- INSERT CONTESTANT -->
+    <form id="addContestant" action="/Contestants" method="POST">
+        <legend><h2>Add a new contestant</h2></legend>
+        <fieldset>
+            <label>First Name</label><input type="text" name="first_name" required>
+            <label>Last Name</label><input type="text" name="last_name" required>
+        </fieldset>
+        <input type="submit" value="Add" id="addContestant" name="addContestant">
+    </form>
+    </main>
+</body>
+</html>

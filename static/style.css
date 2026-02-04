@@ -1,0 +1,92 @@
+@import url('https://fonts.googleapis.com/css2?family=Luckiest+Guy&display=swap');
+
+:root{
+    --background: rgba(255, 255, 255, 0.8);
+    --dk-brown: #362424;
+}
+body{
+    background-image: url("jungle_background.jpg");
+    background-repeat: no-repeat;
+    background-position: center top;
+    background-attachment: fixed;
+    background-size: 100% 100%;
+    margin: 0 auto;
+}
+main {
+    background-color: var(--background);
+    margin: 0% 8% 2% 8% ;
+    padding: 10 50;
+    color: var(--dk-brown)
+}
+#survivorDB {
+    color: white;
+    margin: 2% 8% 0% 8%;
+    font-family: 'Luckiest Guy';
+    font-size: 60px;
+    letter-spacing: 5px;
+    align-self: center;
+}
+nav {
+    padding: 15px 0px;
+    margin: 2% 8% 0% 8%;
+    background-color: var(--background);
+}
+a {
+    margin: 5px;
+    font-size: larger;
+}
+nav a{
+    text-decoration: none;
+    border: 2px solid var(--dk-brown);
+    border-radius: 10px;
+    padding: 8px 10px;
+    align-items: center;
+    color: var(--dk-brown);
+    background-color: white;
+}
+nav a:hover{
+    background-color: rgb(196, 196, 196);
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+    padding: 2%;
+    color: white;
+}
+th {
+    border: 1px solid var(--dk-brown);
+    border-bottom: 3px solid var(--dk-brown);
+    font-weight: bold;
+    font-size: larger;
+    text-align: center;
+    padding: 5;
+    background-color: #395e01;
+}
+td {
+    border: 1px solid var(--dk-brown);
+    text-align: center;
+    font-size: large;
+    padding: 5;
+}
+td a {
+    color: whitesmoke;
+}
+tr:nth-child(even){
+    background-color: #618C03;
+}
+tr:nth-child(odd){
+    background-color: #618c03ad;
+}
+label {
+    display: block;
+    margin-top: 5px;
+}
+ul {
+    font-size: large;
+}
+:required:empty{
+    border: 2px solid red;
+}
+:required:valid{
+    border: 2px solid green;
+}

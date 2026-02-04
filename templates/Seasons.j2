@@ -1,0 +1,53 @@
+<html>
+<head>
+    <title>Survivor DB</title>
+    <link href="../static/style.css" rel="stylesheet" type="text/css" />  
+</head>
+<body>
+    <header>
+        <h1 id="survivorDB">Survivor DB</h1>
+        <nav>
+            <a href="/">Home</a>
+            <a href="Contestants">Contestants</a>
+            <a href="Seasons">Seasons</a>
+            <a href="ContestantSeasonPerformances">Contestant Performance by Season</a>
+            <a href="Episodes">Episodes</a>
+            <a href="Challenges">Challenges</a>
+            <a href="Episodes_contestants">Contestants by Episode</a>
+            <a href="Episodes_challenges">Challenges by Episode</a>
+        </nav>
+    </header>
+    <main>
+    <h2>Browse current seasons</h2>
+    <table>
+        <thead>
+            <tr>
+                {% for key in seasons[0].keys() %}
+                    <th>{{key}}</th>
+                {% endfor %}
+            </tr>
+        </thead>
+        <tbody>
+            {% for season in seasons %}
+                <tr>
+                    {% for key in season.keys() %}
+                        <td>{{season[key]}}</td>
+                    {% endfor %}
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <!-- INSERT SEASON -->
+    <form id="addSeason" action="/Seasons" method="POST">
+        <legend><h2>Add a new season</h2></legend>
+        <fieldset>
+            <label>Title</label><input type="text" id="title" name="title" required>
+            <label>Location</label><input type="text" id="location" name="location" required>
+            <label>Country</label><input type="text" id="country" name="country" required>
+        </fieldset>
+        <input type="submit" value="Add" id="addSeason" name="addSeason">
+    </form>
+    </main>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<html>
+<head>
+    <title>Survivor DB</title>
+    <link href="../static/style.css" rel="stylesheet" type="text/css" />  
+</head>
+<body>
+    <header>
+        <h1 id="survivorDB">Survivor DB</h1>
+        <nav>
+            <a href="/">Home</a>
+            <a href="Contestants">Contestants</a>
+            <a href="Seasons">Seasons</a>
+            <a href="ContestantSeasonPerformances">Contestant Performance by Season</a>
+            <a href="Episodes">Episodes</a>
+            <a href="Challenges">Challenges</a>
+            <a href="Episodes_contestants">Contestants by Episode</a>
+            <a href="Episodes_challenges">Challenges by Episode</a>
+        </nav>
+    </header>
+    <main>
+    <h2>Browse the current contestants' performance by season</h2>
+    <table>
+        <thead>
+            <tr>
+                {% for key in csp_data[0].keys() %}
+                    <th>{{key}}</th>
+                {% endfor %}
+            </tr>
+        </thead>
+        <tbody>
+            {% for performance in csp_data %}
+            <tr>
+                {% for key in performance.keys() %}
+                    {% if key == 'On jury?' %}
+                        {% if performance[key] == 1 %}
+                            <td>Yes</td>
+                        {% else %}
+                            <td>No</td>
+                        {% endif %}
+                    {% else %}
+                        <td>{{performance[key]}}</td>
+                    {% endif %}
+                {% endfor %}
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <form id="addCSP" action="/ContestantSeasonPerformances" method="POST">
+        <legend><h2>Add a new performance record for a contestant/season pair</h2></legend>
+        <p>Note: if a contestant-season combination already exists in the table, the duplicate data will not be added.</p>
+        <fieldset>
+            <label>Contestant</label><select name="contestant">
+                {% for contestant in contestants %}
+                    <option value="{{contestant['ID']}}">{{contestant['Name']}}</option>
+                {% endfor %}
+            </select>
+            <label>Season</label><select name="season">
+                {% for season in seasons %}
+                    <option value="{{season['season_id']}}">{{season['title']}}</option>
+                {% endfor %}
+            </select>
+            <label>Age</label><input type="number" min="16" step="1" name="age" required>
+            <label>Were they on the jury?</label>
+            <label for="yes"><input type="radio" name="on_jury" id="yes" value="1">Yes</label>
+            <label for="no"><input type="radio" name="on_jury" id="no" value="0" checked>No</label>
+            <label>Winnings</label><input type="number" min="0" value="0" step="1000" name="winnings" required>
+        </fieldset>
+        <input type="submit" value="Add" id="addCSP" name="addCSP">
+    </form>
+    </main>
+</body>
+</html>

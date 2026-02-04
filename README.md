@@ -1,0 +1,3 @@
+All .j2 files in the templates folders are original code by Allie Rose and Byron Hedden.The Routes defined in app.py and the entirety of style.css (in the static folder) are likewise original code by Allie Rose and Byron Hedden.
+The Configuration and Listener sections of app.py were copied from the CS340 flask-starter-app, available here: https://github.com/osu-cs340-ecampus/flask-starter-app
+Additionally, many thanks for the excellent guidance are given to the README instructions for the above flask starter app. This project was made possible by the clear and detailed instructions provided therein. 

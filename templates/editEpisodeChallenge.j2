@@ -1,0 +1,51 @@
+<html>
+<head>
+    <title>Survivor DB</title>
+    <link href="../static/style.css" rel="stylesheet" type="text/css" />  
+</head>
+<body>
+    <header>
+        <h1 id="survivorDB">Survivor DB</h1>
+        {#
+        <nav>
+            <a href="/">Home</a>
+            <a href="Contestants">Contestants</a>
+            <a href="Seasons">Seasons</a>
+            <a href="ContestantSeasonPerformances">Contestant Performance by Season</a>
+            <a href="Episodes">Episodes</a>
+            <a href="Challenges">Challenges</a>
+            <a href="Episodes_contestants">Contestants by Episode</a>
+            <a href="Episodes_challenges">Challenges by Episode</a>
+        </nav>
+        #}
+    </header>
+    <main>
+<form id="editEpisodeChallenge" action="/editEpisodeChallenge/{{data[0].ID}}" method="POST">
+        <legend><h2>Edit an episode-challenge connection</h2></legend>
+        <p>Note: if the edited data matches an episode-challenge combination that already exists in the table, no update will occur.</p>
+        <fieldset>
+            <!-- Hidden field for episode_challenge_id -->
+            <input type="hidden" value="{{data[0].ID}}" id="episode_challenge_id" name="episode_challenge_id" required>
+            <label>Episode</label><select name="episode">
+                {% for episode in episode_list %}
+                    {% if episode.title == data[0].title %}
+                        <option value="{{episode['episode_id']}}" selected>{{episode['title']}}</option>
+                    {% else %}
+                        <option value="{{episode['episode_id']}}">{{episode['title']}}</option>
+                    {% endif %}
+                {% endfor %}
+            </select>
+            <label>Challenge</label><select name="challenge">
+                {% for challenge in challenge_list %}
+                    {% if challenge['name'] == data[0]['name'] %}
+                        <option value="{{challenge['challenge_id']}}" selected>{{challenge['name']}}</option>
+                    {% else %}
+                        <option value="{{challenge['challenge_id']}}">{{challenge['name']}}</option>
+                    {% endif %}
+                {% endfor %}
+            </select>
+        </fieldset>
+        <input type="submit" value="Edit" id="editEpisodeChallenge" name="editEpisodeChallenge">
+        <a href='/Episodes_challenges'><input type="button" value="Cancel"></a>
+    </form>
+</main>

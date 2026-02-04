@@ -1,0 +1,76 @@
+<html>
+<head>
+    <title>Survivor DB</title>
+    <link href="../static/style.css" rel="stylesheet" type="text/css" />  
+</head>
+<body>
+    <header>
+        <h1 id="survivorDB">Survivor DB</h1>
+        <nav>
+            <a href="/">Home</a>
+            <a href="Contestants">Contestants</a>
+            <a href="Seasons">Seasons</a>
+            <a href="ContestantSeasonPerformances">Contestant Performance by Season</a>
+            <a href="Episodes">Episodes</a>
+            <a href="Challenges">Challenges</a>
+            <a href="Episodes_contestants">Contestants by Episode</a>
+            <a href="Episodes_challenges">Challenges by Episode</a>
+        </nav>
+    </header>
+    <main>
+    <h2>Browse episodes</h2>
+    {% if not episodes %}
+        <p>There's no data currently in this table. Add some with the form below!</p>
+    {% else %}
+    <table>
+        <thead>
+            <tr>
+                {% for key in episodes[0].keys() %}
+                    {% if key != 'ID' %}
+                        <th>{{key}}</th>
+                    {% endif %}
+                {% endfor %}
+                <th>Edit</th>
+                <th>Delete</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for episode in episodes %}
+                <tr>
+                    {% for key in episode.keys() %}
+                        {% if key != 'ID' %}
+                            {% if key == 'Season' and episode[key] == 'NULL' %}
+                                <td>None</td>
+                            {% else %}
+                                <td>{{episode[key]}}</td>
+                            {% endif %}
+                        {% endif %}
+                    {% endfor %}
+                    <td><a href="editEpisode/{{episode.ID}}">Edit</a></td>
+                    <td><a href="deleteEpisode/{{episode.ID}}">Delete</a></td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% endif %}
+
+    <!-- INSERT EPISODE -->
+    <form id="addEpisode" action="/Episodes" method="POST">
+        <legend><h2>Add a new episode</h2></legend>
+        <fieldset>
+            <label>Episode</label><input type="text" name="episode" required>
+            <label>Season *(NULL season connection available with "N/A" option)</label><select name="season">
+                <option value="NULL">N/A</option>
+                {% for season in season_list %}
+                    <option value="{{season['season_id']}}">{{season['title']}}</option>
+                {% endfor %}
+            </select>
+            <label>Air Date</label><input type="date" name="air_date" required>
+            <label>Rating</label><input type="number" step="0.1" placeholder="00.0" name="rating" required>
+            <label>Viewership</label><input type="number" step="0.01" placeholder="0000.00" name="viewership" required>
+        </fieldset>
+        <input type="submit" value="Add Episode" id="addEpisode" name="addEpisode">
+    </form>
+    </main>
+</body>
+</html>

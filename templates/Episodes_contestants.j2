@@ -1,0 +1,66 @@
+<html>
+<head>
+    <title>Survivor DB</title>
+    <link href="../static/style.css" rel="stylesheet" type="text/css" />  
+</head>
+<body>
+    <header>
+        <h1 id="survivorDB">Survivor DB</h1>
+        <nav>
+            <a href="/">Home</a>
+            <a href="Contestants">Contestants</a>
+            <a href="Seasons">Seasons</a>
+            <a href="ContestantSeasonPerformances">Contestant Performance by Season</a>
+            <a href="Episodes">Episodes</a>
+            <a href="Challenges">Challenges</a>
+            <a href="Episodes_contestants">Contestants by Episode</a>
+            <a href="Episodes_challenges">Challenges by Episode</a>
+        </nav>
+    </header>
+    <main>
+    <h2>Browse which contestants appeared in each episode</h2>
+    {% if not episode_contestants %}
+        <p>There's no data currently in this table. Add some with the form below!</p>
+    {% else %}
+    <table>
+        <thead>
+            <tr>
+                {% for key in episode_contestants[0].keys() %}
+                    {% if key != 'ID' %}
+                    <th>{{key}}</th>
+                    {% endif %}
+                {% endfor %}
+            </tr>
+        <tbody>
+            {% for ep_contestant in episode_contestants %}
+            <tr>
+                {% for key in ep_contestant.keys() %}
+                    {% if key != 'ID' %}
+                    <td>{{ep_contestant[key]}}</td>
+                    {% endif %}
+                {% endfor %}
+            </tr>
+            {% endfor %}
+    </table>
+    {% endif %}
+
+    <form id="addEpisodeContestant" action="/Episodes_contestants" method="POST">
+        <legend><h2>Add a contestant to an episode</h2></legend>
+        <p>Note: if an episode-contestant combination already exists in the table, the duplicate data will not be added.</p>
+        <fieldset>
+            <label>Episode</label><select name="episode">
+                {% for episode in episode_list %}
+                    <option value="{{episode['episode_id']}}">{{episode['title']}}</option>
+                {% endfor %}
+            </select>
+            <label>Contestant</label><select name="contestant">
+                {% for contestant in contestant_list %}
+                    <option value="{{contestant['contestant_id']}}">{{contestant['Name']}}</option>
+                {% endfor %}
+            </select>
+        </fieldset>
+        <input type="submit" value="Add" id="addEpisodeContestant" name="addEpisodeContestant">
+    </form>
+    </main>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<html>
+<head>
+    <title>Survivor DB</title>
+    <link href="../static/style.css" rel="stylesheet" type="text/css" />  
+</head>
+<body>
+    <header>
+        <h1 id="survivorDB">Survivor DB</h1>
+        <nav>
+            <a href="/">Home</a>
+            <a href="Contestants">Contestants</a>
+            <a href="Seasons">Seasons</a>
+            <a href="ContestantSeasonPerformances">Contestant Performance by Season</a>
+            <a href="Episodes">Episodes</a>
+            <a href="Challenges">Challenges</a>
+            <a href="Episodes_contestants">Contestants by Episode</a>
+            <a href="Episodes_challenges">Challenges by Episode</a>
+        </nav>
+    </header>
+    <main>
+    <h2>Browse which challenges were used in each episode</h2>
+    <!-- If there's no data to display, show a message instead of constructing the table. -->
+    {% if not episodes_challenges %}
+        <p>There's no data currently in this table. Add some with the form below!</p>
+    {% else %}
+    <table>
+        <thead>
+            <tr>
+                {% for key in episodes_challenges[0].keys() %}
+                    {% if key != 'ID' %}
+                    <th>{{key}}</th>
+                    {% endif %}
+                {% endfor %}
+                <th>Edit</th>
+                <th>Delete</th>
+            </tr>
+        <tbody>
+            {% for ep_challenge in episodes_challenges %}
+            <tr>
+                {% for key in ep_challenge.keys() %}
+                    {% if key != 'ID' %}
+                    <td>{{ep_challenge[key]}}</td>
+                    {% endif %}
+                {% endfor %}
+                <td><a href="editEpisodeChallenge/{{ep_challenge.ID}}">Edit</a></td>
+                <td><a href="deleteEpisodeChallenge/{{ep_challenge.ID}}">Delete</a></td>
+
+            </tr>
+            {% endfor %}
+    </table>
+    {% endif %}
+
+    <form id="addEpisodeChallenge" action="/Episodes_challenges" method="POST">
+        <legend><h2>Add a challenge to an episode</h2></legend>
+        <p>Note: if an episode-challenge combination already exists in the table, the duplicate data will not be added.</p>
+        <fieldset>
+            <label>Episode</label><select name="episode">
+                {% for episode in episode_list %}
+                    <option value="{{episode['episode_id']}}">{{episode['title']}}</option>
+                {% endfor %}
+            </select>
+            <label>Challenge</label><select name="challenge">
+                {% for challenge in challenge_list %}
+                    <option value="{{challenge['challenge_id']}}">{{challenge['name']}}</option>
+                {% endfor %}
+            </select>
+        </fieldset>
+        <input type="submit" value="Add" id="addEpisodeChallenge" name="addEpisodeChallenge">
+    </form>
+    </main>
+</body>
+</html>
